@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여수창업보육센터 입주기업 관리 포털</title>
+<meta name="description" content="전남대학교 여수창업보육센터 입주기업 관리 포털">
+<meta name="theme-color" content="#0a2a52">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="입주기업 포털">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preload" as="image" href="yeosu-night.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="yeosu-night-sm.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="char-3d.webp">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f6fa;color:#1f2a37}
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  header{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#0b3f73,#0a2a52);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  header img{width:32px;height:32px;border-radius:8px}
+  header small{display:block;opacity:.85;font-size:12px}
+  header h1{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header>div{min-width:0;flex:1}
+  @media (max-width:480px){header h1{font-size:15px}}
+  #wrap{position:relative;flex:1;min-height:0}
+  iframe{border:0;width:100%;height:100%;display:block;background:#0a2a52}
+  .state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#f3f6fa}
+  .hidden{display:none!important}
+  button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#0b4a7d;color:#fff;cursor:pointer}
+  /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
+  #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left}
+  .sk-side{flex:1.15;padding:clamp(28px,4vw,56px) max(4vw,16px);color:#fff;background:linear-gradient(180deg,rgba(4,20,44,.72) 0%,rgba(4,20,44,.45) 40%,rgba(4,20,44,.18) 70%,rgba(4,16,30,.55) 100%),url(yeosu-night.jpg) center 60%/cover no-repeat,#022f5a}
+  .sk-side small{opacity:.85;font-size:13px}
+  .sk-side h2{margin:18px 0 12px;font-size:32px;line-height:1.3}
+  .sk-side p{margin:0;opacity:.9;font-size:15px;line-height:1.6}
+  .sk-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(38% 28% at 86% 10%,rgba(255,206,140,.5),transparent 70%),radial-gradient(45% 35% at 8% 96%,rgba(56,190,184,.22),transparent 70%),linear-gradient(165deg,#fbf6ec,#e4eef9)}
+  .sk-card{width:100%;max-width:380px}
+  .bar{height:44px;border-radius:10px;background:linear-gradient(90deg,#eef2f7 25%,#f7f9fc 50%,#eef2f7 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+  .bar.sm{height:14px;width:40%;margin-bottom:8px}
+  .bar+.bar{margin-top:12px}
+  .sk-msg{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:#52606d}
+  @keyframes sh{to{background-position:-200% 0}}
+  .spin{width:18px;height:18px;border:3px solid #d5e2ef;border-top-color:#0b4a7d;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  /* 휴대폰·PC가 어두운 화면일 때 로딩 화면도 포털과 같은 남색으로 */
+  @media (prefers-color-scheme:dark){
+    .sk-main{background:radial-gradient(38% 28% at 86% 10%,rgba(255,200,120,.10),transparent 70%),radial-gradient(45% 35% at 8% 96%,rgba(45,212,191,.10),transparent 70%),linear-gradient(165deg,#08111f,#0c1a2e)}
+    .bar{background:linear-gradient(90deg,#14233a 25%,#1c2f4a 50%,#14233a 75%);background-size:200% 100%}
+    .sk-msg{color:#9fb3c8}
+    .spin{border-color:#22344f;border-top-color:#7cc7ff}
+    .state{background:#0a1626;color:#dbe6f2}
+  }
+  @media (max-width:760px){
+    #loading{flex-direction:column}
+    .sk-side{flex:none;padding:28px 22px 120px;background-image:linear-gradient(180deg,rgba(4,20,44,.72) 0%,rgba(4,20,44,.45) 40%,rgba(4,20,44,.18) 70%,rgba(4,16,30,.55) 100%),url(yeosu-night-sm.jpg)}
+    .sk-side h2{font-size:24px}
+    .sk-main{align-items:flex-start}
+  }
+  /* 앱 설치 안내(용비·봉비) */
+  #ibtn{flex:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);padding:6px 12px;font-size:13px;border-radius:999px}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:12px;pointer-events:none}
+  .sheet>div{pointer-events:auto;width:100%;max-width:460px;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(8,42,84,.28);padding:16px 18px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;animation:up .35s ease-out}
+  .sheet img{width:110px;height:auto}
+  .sheet h3{margin:0 0 4px;font-size:17px;color:#0b4a7d}
+  .sheet p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3e4c59}
+  .sheet ol{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6}
+  .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
+  .sheet .ghost{background:#eef2f7;color:#1f2a37}
+  .dim{position:fixed;inset:0;z-index:19;background:rgba(8,20,40,.35)}
+  @keyframes up{from{transform:translateY(30px);opacity:0}}
+  @media (max-width:400px){.sheet>div{grid-template-columns:84px 1fr}.sheet img{width:84px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-192.png" alt="">
+  <div><small>전남대학교 여수창업보육센터</small><h1>입주기업 관리 포털</h1></div>
+  <button id="ibtn" type="button" class="hidden">앱 설치</button>
+</header>
+<div id="wrap">
+  <iframe id="app" title="입주기업 관리 포털" allow="clipboard-write"></iframe>
+  <div id="loading" class="state">
+    <div class="sk-side">
+      <small>전남대학교 여수창업보육센터 · 입주기업 관리 포털</small>
+      <h2>함께 키우는 창업,<br>함께 성장하는 기업</h2>
+      <p>센터 소식과 지원사업·행사 정보, 우리 회사의 입주 정보와 고지서를 한곳에서 확인하세요.</p>
+    </div>
+    <div class="sk-main">
+      <div class="sk-card">
+        <div class="bar"></div>
+        <div style="height:18px"></div>
+        <div class="bar sm"></div><div class="bar"></div>
+        <div style="height:6px"></div>
+        <div class="bar sm"></div><div class="bar"></div>
+        <div class="sk-msg"><div class="spin"></div>포털을 여는 중입니다…</div>
+      </div>
+    </div>
+  </div>
+  <div id="slow" class="state hidden"><p>화면이 늦게 열리고 있어요.<br>잠시 뒤 다시 시도해 주세요.</p><button onclick="load()">다시 시도</button></div>
+  <div id="offline" class="state hidden"><p>인터넷 연결을 확인해 주세요.</p><button onclick="load()">다시 시도</button></div>
+</div>
+<div id="dim" class="dim hidden"></div>
+<div id="sheet" class="sheet hidden" role="dialog" aria-labelledby="s-title"><div>
+  <img id="s-img" src="char-duo.png" alt="용비와 봉비">
+  <div>
+    <h3 id="s-title">용비·봉비와 함께 앱으로 쓰세요</h3>
+    <p id="s-text">홈 화면에 아이콘이 생겨, 문자를 찾지 않아도 한 번에 열립니다.</p>
+    <ol id="s-steps" class="hidden"></ol>
+    <div class="row"><button id="s-ok" type="button">앱 설치</button><button id="s-no" type="button" class="ghost">나중에</button></div>
+  </div>
+</div></div>
+<script>
+  // ▼ Apps Script 웹앱 주소 (재배포로 주소가 바뀌면 여기만 고치면 됩니다)
+  var APP_URL = "https://script.google.com/macros/s/AKfycbym6KrlzwJcYwp3LhnbXfci-2SrwDsSgHRHyiKPl6Eqsv1c5FePMiH83CIgHKcNs8OEOA/exec";
+  var $ = function(id){return document.getElementById(id)};
+  var T = window.__jnT = {};   // 로딩 시간 기록(ms): start 요청, ready 포털 준비, load 구글 화면 완료, shown 화면 표시
+  var timer;
+  function show(id){["loading","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
+  function load(){
+    if(!navigator.onLine){show("offline");return}
+    show("loading");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ show("slow") }, 15000);
+    $("app").src = APP_URL; T.start = Math.round(performance.now());
+  }
+  // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 1.2초 안에 걷습니다.
+  var readyTimer;
+  function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); if(!T.shown) T.shown = Math.round(performance.now()); show(null) }
+  $("app").addEventListener("load", function(){
+    if(!$("app").src) return;
+    T.load = Math.round(performance.now());
+    clearTimeout(timer); clearTimeout(readyTimer);
+    readyTimer = setTimeout(reveal, 1200);
+  });
+  window.addEventListener("offline", function(){show("offline")});
+  window.addEventListener("online", load);
+  load();
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+
+  // ▼ 앱 설치 안내(용비·봉비). 포털 로그인 화면의 [앱 설치] 버튼도 여기로 연결됩니다.
+  var ua = navigator.userAgent, deferred = null, inner = null;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var mobile = ios || /Android/i.test(ua);
+  function standalone(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true }
+  function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp} }
+  function tell(){ if(inner) try{ inner.postMessage(state(), "*") }catch(x){} }
+  function refreshBtn(){ $("ibtn").classList.toggle("hidden", standalone() || !(deferred || mobile)) }
+  function closeSheet(){ $("sheet").classList.add("hidden"); $("dim").classList.add("hidden") }
+  function steps(list){ $("s-steps").innerHTML = list.map(function(t){return "<li>"+t+"</li>"}).join(""); $("s-steps").classList.remove("hidden") }
+  function openSheet(done){
+    $("s-steps").classList.add("hidden"); $("s-ok").classList.remove("hidden"); $("s-no").textContent = "나중에";
+    $("s-img").src = "char-duo.png";
+    if(done){
+      $("s-img").src = "char-bong-cheer.png"; $("s-title").textContent = "설치 완료! 반가워요";
+      $("s-text").textContent = "이제 홈 화면의 '입주기업 포털' 아이콘(용비·봉비)으로 열어 주세요.";
+      $("s-ok").classList.add("hidden"); $("s-no").textContent = "닫기";
+    } else if(deferred){
+      $("s-title").textContent = "용비·봉비와 함께 앱으로 쓰세요";
+      $("s-text").textContent = "홈 화면에 아이콘이 생겨, 문자를 찾지 않아도 한 번에 열립니다.";
+      $("s-ok").textContent = "앱 설치";
+    } else {
+      $("s-img").src = "char-yong-wave.png"; $("s-ok").classList.add("hidden"); $("s-no").textContent = "알겠어요";
+      $("s-title").textContent = "홈 화면에 추가하는 방법";
+      if(inApp){ $("s-text").textContent = "카카오톡 같은 앱 안에서는 설치가 안 됩니다. 이 주소를 Chrome이나 Safari로 열어 주세요.";
+        steps(["오른쪽 위 메뉴(⋮ 또는 …)를 누르고", "'다른 브라우저로 열기'를 고른 뒤 다시 설치하세요"]) }
+      else if(ios){ $("s-text").textContent = "아이폰은 Safari에서 두 번만 누르면 됩니다.";
+        steps(["아래쪽 공유 버튼(네모에 위 화살표)을 누르고", "'홈 화면에 추가'를 고르세요"]) }
+      else { $("s-text").textContent = "이미 설치했다면 홈 화면 아이콘으로 열면 됩니다. 아직이라면:";
+        steps(["브라우저 오른쪽 위 메뉴(⋮)를 누르고", "'앱 설치' 또는 '홈 화면에 추가'를 고르세요"]) }
+    }
+    $("sheet").classList.remove("hidden"); $("dim").classList.remove("hidden");
+  }
+  function install(){
+    if(!deferred){ openSheet(false); return }
+    try{ var r = deferred.prompt(); if(r && r.catch) r.catch(function(){ openSheet(false) }) }catch(x){ openSheet(false); return }
+    deferred.userChoice.then(function(){ deferred = null; refreshBtn(); tell(); closeSheet() });
+  }
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; refreshBtn(); tell() });
+  window.addEventListener("appinstalled", function(){ deferred = null; refreshBtn(); tell(); openSheet(true) });
+  window.addEventListener("message", function(e){
+    if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
+    var d = e.data || {};
+    if(d.jn === "hello"){ inner = e.source; tell() }
+    if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
+    if(d.jn === "install"){ inner = e.source; openSheet(false) }   // 포털 안 버튼은 먼저 캐릭터 안내창을 띄우고, 거기 버튼으로 설치
+  });
+  $("ibtn").onclick = install;
+  $("s-ok").onclick = install;
+  $("s-no").onclick = function(){ closeSheet(); try{ localStorage.setItem("tpInstallLater", Date.now()) }catch(x){} };
+  $("dim").onclick = closeSheet;
+  refreshBtn();
+  // 휴대폰에서 처음 열면 한 번 안내 (나중에를 누르면 7일 동안 안 띄움)
+  $("app").addEventListener("load", function(){
+    var later = 0; try{ later = +localStorage.getItem("tpInstallLater") || 0 }catch(x){}
+    if(standalone() || !mobile || Date.now() - later < 7*864e5) return;
+    setTimeout(function(){ if(!standalone() && $("sheet").classList.contains("hidden")) openSheet(false) }, 4000);
+  }, {once:true});
+</script>
+</body>
+</html>
