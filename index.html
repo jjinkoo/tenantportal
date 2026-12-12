@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>여수창업보육센터 입주기업 관리 포털</title>
 <meta name="description" content="전남대학교 여수창업보육센터 입주기업 관리 포털">
-<meta name="theme-color" content="#00532a">
+<meta name="theme-color" content="#0c1d40">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="입주기업 포털">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preload" as="image" href="yeosu-bridge.jpg" media="(min-width:761px)">
-<link rel="preload" as="image" href="yeosu-island.jpg" media="(min-width:761px)">
-<link rel="preload" as="image" href="yeosu-island-sm.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="yeosu-bridge-sm.jpg" media="(max-width:760px)">
 <link rel="preload" as="image" href="char-3d.webp">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -22,7 +21,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f6fa;color:#1f2a37}
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
-  header{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#007a36,#00532a);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  header{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#0c1d40,#16305e);color:#fff;border-bottom:1px solid rgba(252,206,51,.35)}
   header img{width:32px;height:32px;border-radius:8px}
   header small{display:block;opacity:.85;font-size:12px}
   header h1{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -34,13 +33,13 @@
   .hidden{display:none!important}
   button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#007a36;color:#fff;cursor:pointer}
   /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
-  #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left}
-  .sk-side{flex:1.15;padding:clamp(28px,4vw,56px) max(4vw,16px);color:#fff;background:linear-gradient(180deg,rgba(6,16,40,.74) 0%,rgba(6,16,40,.42) 35%,rgba(6,16,40,.16) 62%,rgba(4,14,24,.72) 100%),url(yeosu-bridge.jpg) center 68%/cover no-repeat,#0b1e44}
+  #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left;background:linear-gradient(180deg,rgba(4,14,36,.34) 0%,rgba(4,14,36,.06) 45%,rgba(4,14,36,.52) 100%),url(yeosu-bridge.jpg) center 72%/cover no-repeat,#06285a}
+  .sk-side{flex:1.15;padding:clamp(28px,4vw,56px) max(4vw,16px);color:#fff;background:linear-gradient(90deg,rgba(4,14,36,.62) 0%,rgba(4,14,36,.34) 60%,rgba(4,14,36,0) 100%)}
   .sk-side small{opacity:.85;font-size:13px}
   .sk-side h2{margin:18px 0 12px;font-size:32px;line-height:1.3}
   .sk-side p{margin:0;opacity:.9;font-size:15px;line-height:1.6}
-  .sk-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 45%,rgba(236,246,240,.55) 100%),url(yeosu-island.jpg) center 55%/cover no-repeat,#bfe3f2}
-  .sk-card{width:100%;max-width:380px}
+  .sk-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:transparent}
+  .sk-card{width:100%;max-width:380px;background:rgba(255,255,255,.88);border-radius:22px;padding:28px 24px 22px;box-shadow:0 18px 50px rgba(0,20,50,.30)}
   .bar{height:44px;border-radius:10px;background:linear-gradient(90deg,#e9f2ec 25%,#f6faf7 50%,#e9f2ec 75%);background-size:200% 100%;animation:sh 1.3s infinite}
   .bar.sm{height:14px;width:40%;margin-bottom:8px}
   .bar+.bar{margin-top:12px}
@@ -50,7 +49,7 @@
   @keyframes s{to{transform:rotate(360deg)}}
   /* 휴대폰·PC가 어두운 화면일 때 로딩 화면도 포털과 같은 남색으로 */
   @media (prefers-color-scheme:dark){
-    .sk-main{background:linear-gradient(180deg,rgba(6,18,30,.62),rgba(6,18,30,.72)),url(yeosu-island.jpg) center 55%/cover no-repeat,#0b2216}
+    .sk-card{background:rgba(12,30,26,.88)}
     .bar{background:linear-gradient(90deg,#0f2619 25%,#163322 50%,#0f2619 75%);background-size:200% 100%}
     .sk-msg{color:#9fc2ad}
     .spin{border-color:#24432f;border-top-color:#5fd08a}
@@ -58,7 +57,8 @@
   }
   @media (max-width:760px){
     #loading{flex-direction:column}
-    .sk-side{flex:none;padding:28px 22px 120px;background-image:linear-gradient(180deg,rgba(6,16,40,.74) 0%,rgba(6,16,40,.42) 35%,rgba(6,16,40,.16) 62%,rgba(4,14,24,.72) 100%),url(yeosu-bridge-sm.jpg)}
+    #loading{background:linear-gradient(180deg,rgba(4,14,36,0) 0%,rgba(4,14,36,0) 55%,rgba(4,14,36,.45) 100%),url(yeosu-bridge-sm.jpg) center bottom/100% auto no-repeat,#06285a}
+    .sk-side{flex:none;padding:28px 22px 120px;background:none}
     .sk-side h2{font-size:24px}
     .sk-main{align-items:flex-start}
   }
@@ -67,7 +67,7 @@
   .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:12px;pointer-events:none}
   .sheet>div{pointer-events:auto;width:100%;max-width:460px;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,60,30,.28);padding:16px 18px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;animation:up .35s ease-out}
   .sheet img{width:110px;height:auto}
-  .sheet h3{margin:0 0 4px;font-size:17px;color:#007a36}
+  .sheet h3{margin:0 0 4px;font-size:17px;color:#16305e}
   .sheet p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#3e4c59}
   .sheet ol{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.6}
   .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
