@@ -128,7 +128,7 @@
     show("loading");
     clearTimeout(timer);
     timer = setTimeout(function(){ show("slow") }, 15000);
-    $("app").src = APP_URL; T.start = Math.round(performance.now());
+    var wx = (location.search.match(/[?&]wx=(rain|snow|sun|stars|cloud|fog)\b/) || [])[1]; $("app").src = APP_URL + (wx ? "?wx=" + wx : ""); T.start = Math.round(performance.now());
   }
   // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 1.2초 안에 걷습니다.
   var readyTimer;
