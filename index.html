@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="입주기업 포털">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<link rel="preload" as="image" href="yeosu-bridge-night.jpg" media="(min-width:761px)">
-<link rel="preload" as="image" href="yeosu-bridge-night-sm.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="yeosu-bridge-night.webp" type="image/webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="yeosu-bridge-night-sm.webp" type="image/webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="char-3d.webp">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -33,7 +33,7 @@
   .hidden{display:none!important}
   button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#007a36;color:#fff;cursor:pointer}
   /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
-  #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left;background:linear-gradient(180deg,rgba(4,14,36,.24) 0%,rgba(4,14,36,0) 45%,rgba(4,14,36,.42) 100%),url(yeosu-bridge-night.jpg) center 72%/cover no-repeat,#06285a}
+  #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left;background:linear-gradient(180deg,rgba(4,14,36,.24) 0%,rgba(4,14,36,0) 45%,rgba(4,14,36,.42) 100%),url(yeosu-bridge-night.webp) center 72%/cover no-repeat,#06285a}
   .sk-side{flex:1.15;padding:clamp(28px,4vw,56px) max(4vw,16px);color:#fff;background:linear-gradient(90deg,rgba(4,14,36,.62) 0%,rgba(4,14,36,.34) 60%,rgba(4,14,36,0) 100%)}
   .sk-side small{opacity:.85;font-size:13px}
   .sk-side h2{margin:18px 0 12px;font-size:32px;line-height:1.3}
@@ -57,7 +57,7 @@
   }
   @media (max-width:760px){
     #loading{flex-direction:column}
-    #loading{background:linear-gradient(180deg,rgba(4,14,36,0) 0%,rgba(4,14,36,0) 55%,rgba(4,14,36,.45) 100%),url(yeosu-bridge-night-sm.jpg) center bottom/100% auto no-repeat,#06285a}
+    #loading{background:linear-gradient(180deg,rgba(4,14,36,0) 0%,rgba(4,14,36,0) 55%,rgba(4,14,36,.45) 100%),url(yeosu-bridge-night-sm.webp) center bottom/100% auto no-repeat,#06285a}
     .sk-side{flex:none;padding:28px 22px 120px;background:none}
     .sk-side h2{font-size:24px}
     .sk-main{align-items:flex-start}
@@ -107,7 +107,7 @@
 </div>
 <div id="dim" class="dim hidden"></div>
 <div id="sheet" class="sheet hidden" role="dialog" aria-labelledby="s-title"><div>
-  <img id="s-img" src="char-duo.png" alt="용비와 봉비">
+  <img id="s-img" src="char-duo.png" alt="용비와 봉비" loading="lazy" decoding="async">
   <div>
     <h3 id="s-title">용비·봉비와 함께 앱으로 쓰세요</h3>
     <p id="s-text">홈 화면에 아이콘이 생겨, 문자를 찾지 않아도 한 번에 열립니다.</p>
