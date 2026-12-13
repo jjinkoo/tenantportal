@@ -1,6 +1,6 @@
 // 껍데기 파일만 저장해 두고, 포털 화면(구글)은 항상 새로 불러옵니다.
 // 사진·아이콘은 저장해 둔 것을 바로 쓰고 뒤에서 새로 받아 둡니다(두 번째 방문부터 즉시 표시). 페이지 파일은 항상 새로 받습니다.
-const CACHE = "tenantportal-v7";
+const CACHE = "tenantportal-v8";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "char-duo.png", "char-yong-wave.png", "char-bong-cheer.png", "dolsan-night.webp", "dolsan-night-sm.webp", "char-3d.webp"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
