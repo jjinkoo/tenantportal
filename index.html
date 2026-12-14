@@ -31,6 +31,9 @@
   iframe{border:0;width:100%;height:100%;display:block;background:#0b1e44}
   .state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#f3f6fa}
   .hidden{display:none!important}
+  /* 로그인한 채로 새로고침·다시 시작할 때: 메인 화면 모양 대신 차분한 로딩만 보여 줌 */
+  #loading2{background:#0b1e44;color:#dbe6ff;font-size:15px}
+  #loading2 .spin{border-color:rgba(255,255,255,.18);border-top-color:#fcce33}
   button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#007a36;color:#fff;cursor:pointer}
   /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
   #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left;background:linear-gradient(90deg,rgba(4,12,30,.74) 0%,rgba(4,12,30,.56) 38%,rgba(4,12,30,.18) 62%,rgba(4,12,30,.10) 100%),linear-gradient(180deg,rgba(4,14,36,.42) 0%,rgba(4,14,36,.08) 45%,rgba(4,14,36,.42) 100%),url(dolsan-night.webp) center 60%/cover no-repeat,#071324}
@@ -103,6 +106,7 @@
       </div>
     </div>
   </div>
+  <div id="loading2" class="state hidden"><div class="spin"></div><p style="margin:0">포털을 여는 중입니다…</p></div>
   <div id="slow" class="state hidden"><p>화면이 늦게 열리고 있어요.<br>잠시 뒤 다시 시도해 주세요.</p><button onclick="load()">다시 시도</button></div>
   <div id="offline" class="state hidden"><p>인터넷 연결을 확인해 주세요.</p><button onclick="load()">다시 시도</button></div>
 </div>
@@ -122,10 +126,12 @@
   var $ = function(id){return document.getElementById(id)};
   var T = window.__jnT = {};   // 로딩 시간 기록(ms): start 요청, ready 포털 준비, load 구글 화면 완료, shown 화면 표시
   var timer;
-  function show(id){["loading","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
+  function show(id){["loading","loading2","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
+  // 포털이 로그인 상태를 알려 주면 기억해 두었다가, 새로고침 때 메인 화면 대신 차분한 로딩을 보여 줍니다.
+  function loggedIn(){ try { return sessionStorage.getItem("jnIn") === "1" } catch(e){ return false } }
   function load(){
     if(!navigator.onLine){show("offline");return}
-    show("loading");
+    show(loggedIn() ? "loading2" : "loading");
     clearTimeout(timer);
     timer = setTimeout(function(){ show("slow") }, 15000);
     var wx = (location.search.match(/[?&]wx=(rain|snow|sun|stars|cloud|fog)\b/) || [])[1]; $("app").src = APP_URL + (wx ? "?wx=" + wx : ""); T.start = Math.round(performance.now());
@@ -137,7 +143,7 @@
     if(!$("app").src) return;
     T.load = Math.round(performance.now());
     clearTimeout(timer); clearTimeout(readyTimer);
-    readyTimer = setTimeout(reveal, 1200);
+    readyTimer = setTimeout(reveal, loggedIn() ? 2500 : 1200);
   });
   window.addEventListener("offline", function(){show("offline")});
   window.addEventListener("online", load);
@@ -189,6 +195,10 @@
     if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var d = e.data || {};
     if(d.jn === "hello"){ inner = e.source; tell() }
+    if(d.jn === "session"){
+      try { sessionStorage.setItem("jnIn", d.on ? "1" : "") } catch(err){}
+      if(d.on && !$("loading").classList.contains("hidden")) show("loading2");
+    }
     if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
     if(d.jn === "install"){ inner = e.source; openSheet(false) }   // 포털 안 버튼은 먼저 캐릭터 안내창을 띄우고, 거기 버튼으로 설치
   });
